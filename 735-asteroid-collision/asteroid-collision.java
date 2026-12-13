@@ -9,7 +9,6 @@ class Solution {
                 continue;
             }
             int curr = arr[i], a = s.peek();
-            System.out.print(a+"*"+curr);
             if (curr < 0 && a > 0) {
                 if (Math.abs(curr) > a) {
                     s.pop();
