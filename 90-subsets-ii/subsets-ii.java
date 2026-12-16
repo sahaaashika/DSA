@@ -1,29 +1,32 @@
 class Solution {
-    public List<List<Integer>> subsetsWithDup(int[] arr) {
-        
-        Arrays.sort(arr);
+    public List<List<Integer>> subsetsWithDup(int[] nums) {
 
         List<List<Integer>> ans = new ArrayList<>();
-        Set<List<Integer>> set = new HashSet<>();
 
-        int n = arr.length;
+        Arrays.sort(nums);
 
-        for(int i = 0; i < Math.pow(2,n); i++) {
-
-            List<Integer> list = new ArrayList<>();
-
-            for(int j = 0; j < n; j++) {
-
-                if((i>>j &1) != 0) {
-                    list.add(arr[j]);
-                }
-            }
-
-            if(set.add(list)) {
-                ans.add(list);
-            }
-        }
+        backtrack(0, nums, new ArrayList<>(), ans);
 
         return ans;
+    }
+
+    public void backtrack(int start, int[] nums,
+                          List<Integer> list,
+                          List<List<Integer>> ans) {
+
+        ans.add(new ArrayList<>(list));
+
+        for(int i = start; i < nums.length; i++) {
+
+            // Skip duplicates at the same recursion level
+            if(i > start && nums[i] == nums[i-1])
+                continue;
+
+            list.add(nums[i]);
+
+            backtrack(i + 1, nums, list, ans);
+
+            list.remove(list.size() - 1);
+        }
     }
 }
