@@ -1,37 +1,25 @@
 class Solution {
-    public int[] nextGreaterElement(int[] nums1, int[] nums2) {
-
-        int[] result = new int[nums1.length];
-
-        Stack<Integer> stack = new Stack<>();
-        HashMap<Integer, Integer> map = new HashMap<>();
-
-        // Last element has no element to its right
-        map.put(nums2[nums2.length - 1], -1);
-        stack.push(nums2[nums2.length - 1]);
-
-        // Traverse from right to left
-        for (int i = nums2.length - 2; i >= 0; i--) {
-
-            // Remove elements that are not greater
-            while (!stack.isEmpty() && stack.peek() <= nums2[i]) {
-                stack.pop();
+    public int[] nextGreaterElement(int[] nums1, int[] arr) {
+        HashMap <Integer, Integer> map= new HashMap<>();
+        int top=1;
+        for(int i=0;i<arr.length;i++){
+            top=i+1;
+            while(top<arr.length && arr[top]<arr[i]){
+                top++;
             }
+            if(top>=arr.length){
+                map.put(arr[i],-1);
 
-            if (stack.isEmpty()) {
-                map.put(nums2[i], -1);
-            } else {
-                map.put(nums2[i], stack.peek());
             }
+            else{
+                map.put(arr[i],arr[top++]);
 
-            stack.push(nums2[i]);
+            }
         }
-
-        // Build result for nums1
-        for (int i = 0; i < nums1.length; i++) {
-            result[i] = map.get(nums1[i]);
+        for(int i=0;i<nums1.length;i++){
+                nums1[i]=map.getOrDefault(nums1[i],-1);
+            
         }
-
-        return result;
+        return nums1;
     }
 }
