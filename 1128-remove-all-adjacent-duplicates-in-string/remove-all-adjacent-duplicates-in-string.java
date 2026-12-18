@@ -1,20 +1,24 @@
 class Solution {
     public String removeDuplicates(String s) {
-        char[] arr = new char[s.length()];
-        int top = 0;
-        for(int i=0;i<s.length();i++){
-            char ch=s.charAt(i);
-            if(top==0){
-                arr[top]=ch;
-                top++;
-            }
-            else if(top>0 && ch!=arr[top-1]){
-                arr[top++]=ch;
+        Stack<Character> stack=new Stack<>(); 
+        int i=0;
+        while(i<s.length()){
+            char x=s.charAt(i);
+            if(stack.isEmpty()){
+                stack.push(x);
             }
             else{
-                top--;
+                if(stack.peek()==x)
+                stack.pop();
+                else
+                stack.push(x);
             }
+            i++;
         }
-        return new String(arr, 0, top);
+        String ans="";
+        while(!stack.isEmpty()){
+            ans=stack.pop()+ans;
+        }
+        return ans;
     }
 }
