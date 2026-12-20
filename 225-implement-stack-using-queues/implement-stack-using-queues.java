@@ -1,32 +1,26 @@
-
 class MyStack {
-
-    private Queue<Integer> q1;
-
+     Queue<Integer> q;
     public MyStack() {
-        q1 = new LinkedList<>();
+        this.q= new ArrayDeque<>();
     }
     
     public void push(int x) {
-     q1.add(x);
-
-        int size = q1.size();
-
-        for (int i = 0; i < size - 1; i++) {
-            q1.add(q1.poll());
-    }
+        q.add(x);
+        for(int i=0;i<q.size()-1;i++){
+            q.add(q.remove());
+        }
     }
     
     public int pop() {
-       return q1.poll();
+       return q.remove();
     }
     
     public int top() {
-       return q1.peek();
+        return q.peek();
     }
     
     public boolean empty() {
-        return q1.size()==0;
+        return q.size()==0;
     }
 }
 
