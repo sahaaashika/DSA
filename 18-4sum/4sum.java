@@ -1,37 +1,41 @@
+
 class Solution {
-    public List<List<Integer>> fourSum(int[] nums, int target) {
+    public List<List<Integer>> fourSum(int[] arr, int target) {
+        int n = arr.length;
         List<List<Integer>> ans = new ArrayList<>();
-        Arrays.sort(nums);
-        int n = nums.length;
-        for (int i = 0; i < n-3; i++) {
-            if(i!=0 && nums[i-1]==nums[i]){
-                            continue;
-                        }
-            for (int j= i+1; j < n-2; j++) {
-                if(j!=i+1 && nums[j-1]==nums[j]){
-                            continue;
-                        }
-                int l=j+1, h=n-1;
-                while(h>l){
-                    long sum=(long) nums[i] + nums[j] + nums[l] + nums[h] ;
-                    if(sum == target){
-                        ans.add(new ArrayList<>(List.of(nums[i] , nums[j] , nums[l] , nums[h])));
-                        while(l!=n-1 && nums[l+1]==nums[l]){
+        Arrays.sort(arr);
+        for (int i = 0; i < n - 3; i++) {
+            if (i != 0 && arr[i] == arr[i - 1])
+                continue;
+            for (int j = i + 1; j < n - 2; j++) {
+                if (j > i + 1 && arr[j] == arr[j - 1])
+                    continue;
+                int l = j + 1, r = n - 1;
+                while (l < r) {
+                    long sum = (long) arr[i] + arr[j] + arr[l] + arr[r];
+                    if (sum == target) {
+                        ans.add(new ArrayList<>(
+                            List.of(arr[i], arr[j], arr[l], arr[r])
+                        ));
+                        l++;
+                        r--;
+                        while (l < r && arr[l] == arr[l - 1])
                             l++;
-                        }
-                        while(h>0 && nums[h-1]==nums[h]){
-                            h--;
-                        }
-                        l++;
-                        h--;
+
+                        while (l < r && arr[r] == arr[r + 1])
+                            r--;
+
                     }
-                    else if(sum <target)
+                    else if (sum > target) {
+                        r--;
+                    }
+                    else {
                         l++;
-                    else
-                        h--;
+                    }
                 }
             }
         }
+
         return ans;
     }
 }
